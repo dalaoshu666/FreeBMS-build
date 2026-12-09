@@ -44,3 +44,11 @@ jobs:
           name: FreeBMS-debug-apk
           path: extracted/FreeBMS-Android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 14
+          
+      - name: Upload Android source for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: FreeBMS-source
+          path: extracted/FreeBMS-Android/
+          if-no-files-found: error
+          retention-days: 3
